@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "python": "3.10.22",
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "triton": "3.2.0",
+    "capability": [
+      7,
+      0
+    ],
+    "device": "Tesla V100-PCIE-32GB",
+    "driver": "575.51.03",
+    "gpu_index": 2
+  },
+  "variants": [
+    {
+      "variant": "f16_dot_store",
+      "what": "fp16 tl.dot, result stored directly",
+      "compiles": true,
+      "error": ""
+    },
+    {
+      "variant": "f16_dot_reduce",
+      "what": "fp16 tl.dot, then tl.max over the result (online softmax needs this)",
+      "compiles": false,
+      "error": "LLVM ERROR: Failed to compute parent layout for slice layout."
+    },
+    {
+      "variant": "f16_dot_chain",
+      "what": "fp16 tl.dot whose result feeds a second tl.dot (P @ V)",
+      "compiles": false,
+      "error": "LLVM ERROR: Failed to emit transfer from register to shared"
+    },
+    {
+      "variant": "f32_dot_softmax",
+      "what": "operands cast to fp32 before tl.dot, full online-softmax step",
+      "compiles": true,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# vLLM 0.8.5 on Tesla V100-PCIE-32GB, started with --enable-chunked-prefill --max-num-batched-tokens 512
+# excerpt from station5_vllm_chunked.log (2026-12-04 07:35), lines 44-66
+
+INFO 12-04 07:35:34 [llm_engine.py:437] init engine (profile, create kv cache, warmup model) took 15.41 seconds
+INFO 12-04 07:35:35 [api_server.py:1090] Starting vLLM API server on http://0.0.0.0:8000
+INFO 12-04 07:35:35 [launcher.py:28] Available routes are:
+INFO 12-04 07:35:35 [launcher.py:36] Route: /openapi.json, Methods: GET, HEAD
+INFO 12-04 07:35:35 [launcher.py:36] Route: /docs, Methods: GET, HEAD
+INFO 12-04 07:35:35 [launcher.py:36] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+INFO 12-04 07:35:35 [launcher.py:36] Route: /redoc, Methods: GET, HEAD
+INFO 12-04 07:35:35 [launcher.py:36] Route: /metrics, Methods: GET
+INFO:     Started server process [25]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.17.0.1:47988 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48016 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48008 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47998 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48028 - "POST /v1/completions HTTP/1.1" 200 OK
+LLVM ERROR: Failed to compute parent layout for slice layout.
+ERROR 12-04 07:35:55 [client.py:305] RuntimeError('Engine process (pid 302) died.')
+ERROR 12-04 07:35:55 [client.py:305] NoneType: None
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [25]
