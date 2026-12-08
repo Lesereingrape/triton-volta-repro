@@ -52,6 +52,41 @@ mechanism, but **its log capture failed at the time** (the container was already
 collected), so that half is described from notes rather than from a surviving log. Only the
 chunked-prefill crash above has primary evidence in this repository.
 
+## Prior art (searched 2026-12-08, GitHub issue/PR title+body search)
+
+The symptom is not unknown. What is missing is a minimal decomposition of it, which is what this
+repository provides.
+
+- **The error string does not appear in Triton's tracker at all.** Searching
+  `repo:triton-lang/triton "Failed to compute parent layout"` returns **0** results;
+  `repo:vllm-project/vllm "Failed to compute parent layout"` returns **7**. Every report so far has
+  landed downstream, in vLLM, where it looks like a vLLM bug.
+- [vllm-project/vllm#15235](https://github.com/vllm-project/vllm/issues/15235) (2025-03-20,
+  reporter on Triton 3.2.0 — the same version as the matrix above) was closed **2026-01-16 as
+  `not_planned`, by the stale bot** for lack of activity, not by a fix. Its last human report
+  describes the failure mode measured here: the server hosts the model fine and answers `curl`
+  requests, and dies once a caller exercises the other path.
+- [vllm-project/vllm#17152](https://github.com/vllm-project/vllm/issues/17152) and
+  [vllm-project/vllm#17449](https://github.com/vllm-project/vllm/issues/17449) are the same
+  layout error, also closed.
+- [vllm-project/vllm#17392](https://github.com/vllm-project/vllm/issues/17392)
+  ("Failed to run model Qwen3-30B-A3B on DGX V100x4", 40 comments) was closed 2025-11-07 by
+  [vllm-project/vllm#28305](https://github.com/vllm-project/vllm/pull/28305) — a **documentation-only
+  change, +4/−0 in `docs/usage/troubleshooting.md`**, describing a *different* error
+  (`the provided PTX was compiled with an unsupported toolchain`, i.e. driver/CUDA forward
+  compatibility). So the V100 thread was resolved by attributing it to the environment. That page
+  now also states that forward compatibility is **"only supported on select professional and
+  datacenter NVIDIA GPUs"**.
+- On the Triton side there is exactly one adjacent item:
+  [triton-lang/triton#4598](https://github.com/triton-lang/triton/pull/4598), a 2024 RFC to support
+  lowering of the nested layout `#slice->#dot->#mma` — the mechanism the `f16_dot_chain` variant
+  needs. It was closed after one comment: *"As mentioned let's wait to see if this change is really
+  needed. In the meantime it is better if this stays downstream."*
+
+`f16_dot_store` / `f16_dot_reduce` / `f16_dot_chain` is that unanswered question answered: reducing
+over a dot result, and chaining one dot into the next, are not exotic requests — they are what any
+online-softmax attention body does, and they are the only two things on this list that LLVM refuses.
+
 ## Usage
 
 Requires a CUDA GPU and a Triton that matches your torch build.
