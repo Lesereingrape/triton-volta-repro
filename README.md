@@ -28,7 +28,7 @@ time, vLLM 0.8.5 started with `--enable-chunked-prefill --max-num-batched-tokens
 `POST /v1/completions` requests with `200 OK` and then aborted:
 
 ```
-INFO:     172.17.0.1:48028 - "POST /v1/completions HTTP/1/1" 200 OK
+INFO:     172.17.0.1:48028 - "POST /v1/completions HTTP/1.1" 200 OK
 LLVM ERROR: Failed to compute parent layout for slice layout.
 ERROR 12-04 07:35:55 [client.py:305] RuntimeError('Engine process (pid 302) died.')
 ```
