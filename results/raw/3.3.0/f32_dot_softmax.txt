@@ -1,0 +1,7 @@
+$ PYTHONPATH=/data/lengshuang/wt/t3.3.0:/data/lengshuang/inferlab/.venv/lib/python3.10/site-packages
+$ TRITON_CACHE_DIR=/tmp/tc330_f32_dot_softmax (fresh, empty)
+> /data/lengshuang/inferlab/.venv/bin/python /data/lengshuang/volta-triton-repro/probe.py --gpu 2 --variant f32_dot_softmax
+exit=0
+triton_loaded=3.3.0
+ok
+--- stderr ---

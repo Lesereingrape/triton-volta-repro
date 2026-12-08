@@ -1,0 +1,6 @@
+triton 3.2.0
+starting mode 0
+mode 0 returned
+starting mode 1
+LLVM ERROR: Failed to compute parent layout for slice layout.
+Aborted (core dumped)

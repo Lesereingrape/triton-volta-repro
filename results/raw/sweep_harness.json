@@ -1,0 +1,164 @@
+{
+ "3.3.1": {
+  "loaded": "3.3.1",
+  "f16_dot_store": {
+   "rc": 1,
+   "llvm": true,
+   "attempts": 1,
+   "last": "RuntimeError: PassManager::run failed"
+  },
+  "f16_dot_reduce": {
+   "rc": 1,
+   "llvm": true,
+   "attempts": 1,
+   "last": "RuntimeError: PassManager::run failed"
+  },
+  "f16_dot_chain": {
+   "rc": 1,
+   "llvm": true,
+   "attempts": 1,
+   "last": "RuntimeError: PassManager::run failed"
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  }
+ },
+ "3.4.0": {
+  "loaded": "3.4.0",
+  "f16_dot_store": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_reduce": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_chain": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  }
+ },
+ "3.5.1": {
+  "loaded": "3.5.1",
+  "f16_dot_store": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_reduce": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f16_dot_chain": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  }
+ },
+ "3.6.0": {
+  "loaded": "3.6.0",
+  "f16_dot_store": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_reduce": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f16_dot_chain": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  }
+ },
+ "3.7.1": {
+  "loaded": "3.7.1",
+  "f16_dot_store": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_reduce": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f16_dot_chain": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  }
+ },
+ "3.8.0": {
+  "loaded": "3.8.0",
+  "f16_dot_store": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 1,
+   "last": ""
+  },
+  "f16_dot_reduce": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f16_dot_chain": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  },
+  "f32_dot_softmax": {
+   "rc": 0,
+   "llvm": false,
+   "attempts": 2,
+   "last": ""
+  }
+ }
+}

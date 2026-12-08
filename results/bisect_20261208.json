@@ -1,0 +1,470 @@
+{
+  "boundary": {
+    "first_release_where_all_four_compile": "3.4.0",
+    "last_release_where_any_variant_fails": "3.3.1",
+    "last_release_where_the_process_aborts": "3.2.0",
+    "note": "derived from the matrix above by build_bisect.py, not typed in",
+    "shipped_with": "torch 2.8.0"
+  },
+  "environment": {
+    "capability": [
+      7,
+      0
+    ],
+    "device": "Tesla V100-PCIE-32GB",
+    "driver": "575.51.03",
+    "gpu_index": 2,
+    "note": "torch held constant at the published 2.6.0+cu124 across every row; only triton changed, via PYTHONPATH precedence over the venv site-packages, and the loaded version was asserted before each run. triton 3.9.0 publishes no cp310 wheel, so that row uses python 3.12.16 with the same torch: {\"python\": \"3.12.16\", \"torch\": \"2.6.0+cu124\", \"torch_cuda\": \"12.4\", \"triton\": \"3.9.0\", \"capability\": [7, 0], \"device\": \"Tesla V100-PCIE-32GB\", \"driver\": \"575.51.03\"}",
+    "python": "3.10.22",
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "triton": "3.2.0"
+  },
+  "libtriton_strings": {
+    "how": "occurrences of each fatal error string inside triton/_C/libtriton.so, counted on the box by strchk.py; corroborating only - a shipped binary can produce a message whose literal is assembled elsewhere, and a missing literal does not prove the code path is gone",
+    "per_release": {
+      "3.2.0": {
+        "bytes": 289654568,
+        "library": "/data/lengshuang/inferlab/.venv/lib/python3.10/site-packages/triton/_C/libtriton.so",
+        "parent_layout": 1,
+        "reg_to_shared": 1,
+        "rounding": 2
+      },
+      "3.3.0": {
+        "bytes": 329050192,
+        "library": "/data/lengshuang/wt/t3.3.0/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 1,
+        "rounding": 2
+      },
+      "3.3.1": {
+        "bytes": 323094712,
+        "library": "/data/lengshuang/wt/t3.3.1/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 1,
+        "rounding": 2
+      },
+      "3.4.0": {
+        "bytes": 352634712,
+        "library": "/data/lengshuang/wt/t3.4.0/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 1,
+        "rounding": 2
+      },
+      "3.5.1": {
+        "bytes": 400611456,
+        "library": "/data/lengshuang/wt/t3.5.1/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 0,
+        "rounding": 2
+      },
+      "3.6.0": {
+        "bytes": 415012112,
+        "library": "/data/lengshuang/wt/t3.6.0/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 0,
+        "rounding": 2
+      },
+      "3.7.1": {
+        "bytes": 461068920,
+        "library": "/data/lengshuang/wt/t3.7.1/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 0,
+        "rounding": 2
+      },
+      "3.8.0": {
+        "bytes": 505125504,
+        "library": "/data/lengshuang/wt/t3.8.0/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 0,
+        "rounding": 2
+      },
+      "3.9.0": {
+        "bytes": 499623008,
+        "library": "/data/lengshuang/wt/py312/lib/python3.12/site-packages/triton/_C/libtriton.so",
+        "parent_layout": 0,
+        "reg_to_shared": 0,
+        "rounding": 2
+      }
+    },
+    "strings": {
+      "parent_layout": "Failed to compute parent layout for slice layout",
+      "reg_to_shared": "Failed to emit transfer from register to shared",
+      "rounding": "Unsupported rounding mode for conversion"
+    }
+  },
+  "matrix": {
+    "3.2.0": {
+      "failure_mode": "process_abort",
+      "released": "2025-01-22",
+      "shipped_with": "torch 2.6.0",
+      "single_process_death": "triton 3.2.0\nstarting mode 0\nmode 0 returned\nstarting mode 1\nLLVM ERROR: Failed to compute parent layout for slice layout.\nAborted (core dumped)",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": true,
+          "compiled": false,
+          "error": [
+            "LLVM ERROR: Failed to emit transfer from register to shared"
+          ],
+          "exit_code": -6
+        },
+        "f16_dot_reduce": {
+          "aborted": true,
+          "compiled": false,
+          "error": [
+            "LLVM ERROR: Failed to compute parent layout for slice layout."
+          ],
+          "exit_code": -6
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.3.0": {
+      "failure_mode": "catchable_error",
+      "loaded_asserted": "3.3.0",
+      "released": "2025-04-09",
+      "shipped_with": "torch 2.7.0",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.3.1": {
+      "failure_mode": "catchable_error",
+      "released": "2025-05-29",
+      "shipped_with": "torch 2.7.1",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": false,
+          "error": [
+            "Unsupported conversion from f16 to f16",
+            "LLVM ERROR: Unsupported rounding mode for conversion."
+          ],
+          "exit_code": 1
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.4.0": {
+      "failure_mode": "none",
+      "numeric": {
+        "f16_dot_chain": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 0.000107
+        },
+        "f16_dot_reduce": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f16_dot_store": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f32_dot_softmax": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1e-05
+        }
+      },
+      "numeric_triton_loaded": "3.4.0",
+      "released": "2025-07-30",
+      "shipped_with": "torch 2.8.0",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.5.1": {
+      "failure_mode": "none",
+      "released": "2025-11-11",
+      "shipped_with": "torch 2.9.0 pins 3.5.0",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.6.0": {
+      "failure_mode": "none",
+      "released": "2026-01-20",
+      "shipped_with": "torch 2.10.0",
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.7.1": {
+      "failure_mode": "none",
+      "released": "2026-06-17",
+      "shipped_with": null,
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.8.0": {
+      "failure_mode": "none",
+      "numeric": {
+        "f16_dot_chain": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 0.000107
+        },
+        "f16_dot_reduce": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f16_dot_store": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f32_dot_softmax": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1e-05
+        }
+      },
+      "numeric_triton_loaded": "3.8.0",
+      "released": "2026-08-28",
+      "shipped_with": null,
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    },
+    "3.9.0": {
+      "failure_mode": "none",
+      "interpreter": "python 3.12 (triton 3.9.0 ships no cp310 wheel)",
+      "numeric": {
+        "f16_dot_chain": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 0.000107
+        },
+        "f16_dot_reduce": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f16_dot_store": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1.9e-05
+        },
+        "f32_dot_softmax": {
+          "allclose_rtol_2e-2": true,
+          "max_abs_err": 1e-05
+        }
+      },
+      "numeric_triton_loaded": "3.9.0",
+      "released": "2026-10-27",
+      "shipped_with": null,
+      "variants": {
+        "f16_dot_chain": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_reduce": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f16_dot_store": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        },
+        "f32_dot_softmax": {
+          "aborted": false,
+          "compiled": true,
+          "error": [],
+          "exit_code": 0
+        }
+      }
+    }
+  },
+  "method": {
+    "cache_control": "TRITON_CACHE_DIR pointed at a freshly created empty directory for the 3.3.0 re-run, so a cached binary cannot fake a pass",
+    "command": "python probe.py --gpu 2 --variant <name>, one subprocess per variant",
+    "gpu": "claimed through gpu_guard.claim_gpu, which refuses to start when another process is on the card",
+    "numeric": "verify.py re-runs the same kernel and compares against a torch fp32 reference; rows appear under `numeric`"
+  },
+  "provenance": {
+    "read_on": "2026-12-08",
+    "release_dates": "pypi.org/pypi/triton/<version>/json, first upload_time",
+    "torch_pins": "pypi.org/pypi/torch/<version>/json, requires_dist entry for triton (platform_system == Linux, platform_machine == x86_64)"
+  }
+}

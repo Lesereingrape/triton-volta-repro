@@ -1,0 +1,38 @@
+{
+ "python_triton": "3.8.0",
+ "triton_loaded": "3.8.0",
+ "rows": [
+  {
+   "variant": "f16_dot_store",
+   "compiled_and_ran": true,
+   "max_abs_err": 1.9e-05,
+   "ref_max": 47.294,
+   "rel": 0.0,
+   "allclose_rtol2e-2": true
+  },
+  {
+   "variant": "f16_dot_reduce",
+   "compiled_and_ran": true,
+   "max_abs_err": 1.9e-05,
+   "ref_max": 47.294,
+   "rel": 0.0,
+   "allclose_rtol2e-2": true
+  },
+  {
+   "variant": "f16_dot_chain",
+   "compiled_and_ran": true,
+   "max_abs_err": 0.000107,
+   "ref_max": 386.9496,
+   "rel": 0.0,
+   "allclose_rtol2e-2": true
+  },
+  {
+   "variant": "f32_dot_softmax",
+   "compiled_and_ran": true,
+   "max_abs_err": 1e-05,
+   "ref_max": 3.417,
+   "rel": 3e-06,
+   "allclose_rtol2e-2": true
+  }
+ ]
+}

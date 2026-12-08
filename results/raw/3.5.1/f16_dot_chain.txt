@@ -1,0 +1,5 @@
+$ PYTHONPATH=/data/lengshuang/wt/t3.5.1:/data/lengshuang/inferlab/.venv/lib/python3.10/site-packages
+> /data/lengshuang/inferlab/.venv/bin/python /data/lengshuang/volta-triton-repro/probe.py --gpu 2 --variant f16_dot_chain
+exit=0
+ok
+--- stderr ---

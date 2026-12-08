@@ -1,0 +1,65 @@
+{
+ "3.2.0": {
+  "library": "/data/lengshuang/inferlab/.venv/lib/python3.10/site-packages/triton/_C/libtriton.so",
+  "bytes": 289654568,
+  "parent_layout": 1,
+  "reg_to_shared": 1,
+  "rounding": 2
+ },
+ "3.9.0": {
+  "library": "/data/lengshuang/wt/py312/lib/python3.12/site-packages/triton/_C/libtriton.so",
+  "bytes": 499623008,
+  "parent_layout": 0,
+  "reg_to_shared": 0,
+  "rounding": 2
+ },
+ "3.3.0": {
+  "library": "/data/lengshuang/wt/t3.3.0/triton/_C/libtriton.so",
+  "bytes": 329050192,
+  "parent_layout": 0,
+  "reg_to_shared": 1,
+  "rounding": 2
+ },
+ "3.3.1": {
+  "library": "/data/lengshuang/wt/t3.3.1/triton/_C/libtriton.so",
+  "bytes": 323094712,
+  "parent_layout": 0,
+  "reg_to_shared": 1,
+  "rounding": 2
+ },
+ "3.4.0": {
+  "library": "/data/lengshuang/wt/t3.4.0/triton/_C/libtriton.so",
+  "bytes": 352634712,
+  "parent_layout": 0,
+  "reg_to_shared": 1,
+  "rounding": 2
+ },
+ "3.5.1": {
+  "library": "/data/lengshuang/wt/t3.5.1/triton/_C/libtriton.so",
+  "bytes": 400611456,
+  "parent_layout": 0,
+  "reg_to_shared": 0,
+  "rounding": 2
+ },
+ "3.6.0": {
+  "library": "/data/lengshuang/wt/t3.6.0/triton/_C/libtriton.so",
+  "bytes": 415012112,
+  "parent_layout": 0,
+  "reg_to_shared": 0,
+  "rounding": 2
+ },
+ "3.7.1": {
+  "library": "/data/lengshuang/wt/t3.7.1/triton/_C/libtriton.so",
+  "bytes": 461068920,
+  "parent_layout": 0,
+  "reg_to_shared": 0,
+  "rounding": 2
+ },
+ "3.8.0": {
+  "library": "/data/lengshuang/wt/t3.8.0/triton/_C/libtriton.so",
+  "bytes": 505125504,
+  "parent_layout": 0,
+  "reg_to_shared": 0,
+  "rounding": 2
+ }
+}
